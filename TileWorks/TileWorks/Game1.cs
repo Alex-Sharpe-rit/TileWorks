@@ -1,6 +1,5 @@
 ﻿//A W.A.Z. Production
-//Custom level editor called TileWorks
-//File, Conects other classes
+//Custom level editor
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,8 +9,10 @@ namespace TileWorks
 {
     public class Game1 : Game
     {
+        // Visual Handling
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private ScreenManager _screenManager;
 
         public Game1()
         {
@@ -28,6 +29,7 @@ namespace TileWorks
 
         protected override void Initialize()
         {
+            _screenManager = new ScreenManager();
 
 
             base.Initialize();
@@ -36,13 +38,11 @@ namespace TileWorks
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
-
         }
 
         protected override void Update(GameTime gameTime)
         {
-            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+            if (Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
 
